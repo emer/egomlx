@@ -3,10 +3,10 @@ module github.com/emer/egomlx
 go 1.27.0
 
 require (
-	cogentcore.org/core v0.5.53
-	cogentcore.org/lab v0.2.28
-	github.com/cogentcore/yaegi v0.0.0-20260116172027-700fbf8949f3
-	github.com/emer/emergent/v2 v2.0.8
+	cogentcore.org/core v0.5.61
+	cogentcore.org/lab v0.2.30
+	github.com/cogentcore/mvm v0.0.0-20261128220831-b69c3e55c816
+	github.com/emer/emergent/v2 v2.0.9
 	github.com/gomlx/compute v0.1.28
 	github.com/gomlx/gomlx v0.28.34
 )
@@ -14,7 +14,7 @@ require (
 require (
 	github.com/Bios-Marcel/wastebasket/v2 v2.0.3 // indirect
 	github.com/BurntSushi/toml v1.6.0 // indirect
-	github.com/alecthomas/chroma/v3 v3.0.0-alpha.5.0.20261015230651-e17ffc9bfce4 // indirect
+	github.com/alecthomas/chroma/v3 v3.1.0 // indirect
 	github.com/andybalholm/cascadia v1.3.3 // indirect
 	github.com/anthonynsimon/bild v0.14.0 // indirect
 	github.com/asticode/go-astiav v0.43.0 // indirect
@@ -32,11 +32,11 @@ require (
 	github.com/cogentcore/glfw4/v3.4/glfw v0.1.0-pre.2.0.20261121165724-248ae4b326b2 // indirect
 	github.com/cogentcore/typesetting v0.0.0-20261022123550-2cd93a91580e // indirect
 	github.com/creack/pty v1.1.24 // indirect
-	github.com/dlclark/regexp2/v2 v2.7.1 // indirect
+	github.com/dlclark/regexp2/v2 v2.10.1 // indirect
 	github.com/faiface/beep v1.1.0 // indirect
 	github.com/go-logr/logr v1.4.3 // indirect
 	github.com/gobwas/glob v0.2.3 // indirect
-	github.com/godbus/dbus/v5 v5.1.0 // indirect
+	github.com/godbus/dbus/v5 v5.2.2 // indirect
 	github.com/gofrs/flock v0.13.0 // indirect
 	github.com/gomlx/compute-onnx v0.1.28 // indirect
 	github.com/gomlx/go-darwinml v0.1.5 // indirect
@@ -62,7 +62,7 @@ require (
 	github.com/oliverbestmann/webgpu/libs-windows v0.0.0-20261112110423-e4fd7225cf83 // indirect
 	github.com/pkg/errors v0.9.1 // indirect
 	github.com/rivo/uniseg v0.4.7 // indirect
-	github.com/sgtdi/fswatcher v1.3.0 // indirect
+	github.com/sgtdi/fswatcher/v2 v2.1.0 // indirect
 	github.com/tdewolff/parse/v2 v2.8.5 // indirect
 	github.com/yuin/goldmark/v2 v2.1.16 // indirect
 	golang.org/x/exp v0.0.0-20260908205506-85c1c2202aba // indirect
@@ -70,7 +70,7 @@ require (
 	golang.org/x/image v0.44.0 // indirect
 	golang.org/x/mobile v0.0.0-20231127183840-76ac6878050a // indirect
 	golang.org/x/net v0.61.0 // indirect
-	golang.org/x/sys v0.49.0 // indirect
+	golang.org/x/sys v0.50.0 // indirect
 	golang.org/x/term v0.47.0 // indirect
 	golang.org/x/text v0.43.0 // indirect
 	gonum.org/v1/gonum v0.17.0 // indirect

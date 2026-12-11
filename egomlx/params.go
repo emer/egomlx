@@ -11,7 +11,8 @@ import (
 
 	"cogentcore.org/core/base/errors"
 	"cogentcore.org/lab/base/mpi"
-	"github.com/cogentcore/yaegi/interp"
+	"github.com/cogentcore/mvm/interp"
+	"github.com/cogentcore/mvm/lang/golang"
 	"github.com/emer/emergent/v2/params"
 )
 
@@ -83,11 +84,11 @@ type Params struct {
 	// typically using the "Script" set name.
 	Script string `display:"-"`
 
-	// Interp is the yaegi interpreter for running the script.
-	Interp *interp.Interpreter `display:"-"`
+	// Interp is the mvm interpreter for running the script.
+	Interp *interp.Interp `display:"-"`
 }
 
-// ScriptParams is a template for yaegi interpreted parameters.
+// ScriptParams is a template for mvm interpreted parameters.
 // Replace yoursim with the name of your sim package, i.e., the last
 // element of its import path, which is the name under which the sim
 // is exported to the interpreter (see [Params.Config]).
@@ -109,8 +110,8 @@ yoursim.Sim.Params.Path["Script"] = &egomlx.PathSheet{
 `
 
 // Config configures the ExtraSheets, Tag, and Network fields, and
-// initializes the yaegi interpreter for dynamic parameter scripts.
-// Pass a reflect.ValueOf(*Sim) to initialize the yaegi interpreter.
+// initializes the mvm interpreter for dynamic parameter scripts.
+// Pass a reflect.ValueOf(*Sim) to initialize the mvm interpreter.
 // Sim must have Params in a field called Params.
 // simPkg is the full import path of the sim package (e.g.,
 // "github.com/emer/egomlx/sims/ra25"), used to export the sim
@@ -131,13 +132,7 @@ func (pr *Params) Config(net NetworkSheets, layer LayerSheets, path PathSheets, 
 	if report != "" {
 		mpi.Printf("Params Set: %s\n", report)
 	}
-	pr.Interp = interp.New(interp.Options{})
-	// Note: yaegi's ImportUsed registers an exported package under
-	// the last element of its *directory* path, not of the full path,
-	// so we duplicate the last element (the package name) in the key
-	// to get the expected package-name identifier in scripts.
-	i := strings.LastIndex(simPkg, "/")
-	simExport := simPkg + "/" + simPkg[i+1:]
+	pr.Interp = interp.NewInterpreter(golang.GoSpec)
 	egomlxEx := map[string]reflect.Value{
 		"NetworkParams": reflect.ValueOf((*NetworkParams)(nil)),
 		"NetworkSel":    reflect.ValueOf((*NetworkSel)(nil)),
@@ -166,13 +161,16 @@ func (pr *Params) Config(net NetworkSheets, layer LayerSheets, path PathSheets, 
 	for _, op := range OptimizersValues() {
 		egomlxEx[op.String()] = reflect.ValueOf(op)
 	}
-	pr.Interp.Use(interp.Exports{
+	pr.Interp.ImportPackageValues(map[string]map[string]reflect.Value{
 		"github.com/emer/egomlx/egomlx": egomlxEx,
-		simExport: map[string]reflect.Value{
+		// mvm names a package by the last element of its import path,
+		// and binds a pointer as a variable of its element type.
+		simPkg: {
 			"Sim": sim,
 		},
 	})
-	pr.Interp.ImportUsed()
+	// The script uses the packages without importing them.
+	pr.Interp.AutoImportPackages()
 }
 
 // Name returns name of current set of parameters, including Tag.
@@ -207,7 +205,7 @@ func (pr *Params) ApplyAll(net *Network) {
 		return
 	}
 	if pr.Script != "" {
-		_, err := pr.Interp.Eval(pr.Script)
+		_, err := pr.Interp.Eval("params", pr.Script)
 		if err != nil {
 			fmt.Println(pr.Script)
 			errors.Log(err)
