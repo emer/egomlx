@@ -13,7 +13,7 @@ const ModesN Modes = 2
 
 var _ModesValueMap = map[string]Modes{`Train`: 0, `Test`: 1}
 
-var _ModesDescMap = map[Modes]string{0: `Train mode: run the training pass of the model.`, 1: `Test mode: run the testing pass of the model.`}
+var _ModesDocMap = map[Modes]string{0: `Train mode: run the training pass of the model.`, 1: `Test mode: run the testing pass of the model.`}
 
 var _ModesMap = map[Modes]string{0: `Train`, 1: `Test`}
 
@@ -30,8 +30,8 @@ func (i Modes) Int64() int64 { return int64(i) }
 // SetInt64 sets the Modes value from an int64.
 func (i *Modes) SetInt64(in int64) { *i = Modes(in) }
 
-// Desc returns the description of the Modes value.
-func (i Modes) Desc() string { return enums.Desc(i, _ModesDescMap) }
+// Doc returns the description of the Modes value.
+func (i Modes) Doc() string { return enums.Doc(i, _ModesDocMap) }
 
 // ModesValues returns all possible values for the type Modes.
 func ModesValues() []Modes { return _ModesValues }
@@ -52,7 +52,7 @@ const LevelsN Levels = 5
 
 var _LevelsValueMap = map[string]Levels{`Cycle`: 0, `Trial`: 1, `Epoch`: 2, `Run`: 3, `Expt`: 4}
 
-var _LevelsDescMap = map[Levels]string{0: `Cycle is the shortest time-scale: a single forward pass.`, 1: `Trial is one input pattern (or batch of NData patterns) processed.`, 2: `Epoch is one complete pass through the full set of trials.`, 3: `Run is one complete training run, with its own random seed.`, 4: `Expt is the outermost experiment level.`}
+var _LevelsDocMap = map[Levels]string{0: `Cycle is the shortest time-scale: a single forward pass.`, 1: `Trial is one input pattern (or batch of NData patterns) processed.`, 2: `Epoch is one complete pass through the full set of trials.`, 3: `Run is one complete training run, with its own random seed.`, 4: `Expt is the outermost experiment level.`}
 
 var _LevelsMap = map[Levels]string{0: `Cycle`, 1: `Trial`, 2: `Epoch`, 3: `Run`, 4: `Expt`}
 
@@ -69,8 +69,8 @@ func (i Levels) Int64() int64 { return int64(i) }
 // SetInt64 sets the Levels value from an int64.
 func (i *Levels) SetInt64(in int64) { *i = Levels(in) }
 
-// Desc returns the description of the Levels value.
-func (i Levels) Desc() string { return enums.Desc(i, _LevelsDescMap) }
+// Doc returns the description of the Levels value.
+func (i Levels) Doc() string { return enums.Doc(i, _LevelsDocMap) }
 
 // LevelsValues returns all possible values for the type Levels.
 func LevelsValues() []Levels { return _LevelsValues }

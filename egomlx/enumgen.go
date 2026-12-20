@@ -13,7 +13,7 @@ const ActFunsN ActFuns = 10
 
 var _ActFunsValueMap = map[string]ActFuns{`Linear`: 0, `ReLU`: 1, `LeakyReLU`: 2, `Sigmoid`: 3, `HardSigmoid`: 4, `Swish`: 5, `SELU`: 6, `Tanh`: 7, `GELU`: 8, `GELUApprox`: 9}
 
-var _ActFunsDescMap = map[ActFuns]string{0: `Linear is no activation function -- the identity, so that the Act values are the same as the Net values.`, 1: `ReLU is the Rectified Linear Unit: max(0, x).`, 2: `LeakyReLU is a Leaky Rectified Linear Unit: x for x &gt; 0, otherwise slope * x, where slope is given by [ActParams.LeakySlope].`, 3: `Sigmoid is the logistic sigmoid function: 1 / (1 + exp(-x)).`, 4: `HardSigmoid is a piecewise linear approximation of the sigmoid.`, 5: `Swish is the Swish (SiLU) function: x * sigmoid(x).`, 6: `SELU is the Scaled Exponential Linear Unit.`, 7: `Tanh is the hyperbolic tangent function.`, 8: `GELU is the Gaussian Error Linear Unit.`, 9: `GELUApprox is a computationally cheaper approximation of GELU.`}
+var _ActFunsDocMap = map[ActFuns]string{0: `Linear is no activation function -- the identity, so that the Act values are the same as the Net values.`, 1: `ReLU is the Rectified Linear Unit: max(0, x).`, 2: `LeakyReLU is a Leaky Rectified Linear Unit: x for x &gt; 0, otherwise slope * x, where slope is given by [ActParams.LeakySlope].`, 3: `Sigmoid is the logistic sigmoid function: 1 / (1 + exp(-x)).`, 4: `HardSigmoid is a piecewise linear approximation of the sigmoid.`, 5: `Swish is the Swish (SiLU) function: x * sigmoid(x).`, 6: `SELU is the Scaled Exponential Linear Unit.`, 7: `Tanh is the hyperbolic tangent function.`, 8: `GELU is the Gaussian Error Linear Unit.`, 9: `GELUApprox is a computationally cheaper approximation of GELU.`}
 
 var _ActFunsMap = map[ActFuns]string{0: `Linear`, 1: `ReLU`, 2: `LeakyReLU`, 3: `Sigmoid`, 4: `HardSigmoid`, 5: `Swish`, 6: `SELU`, 7: `Tanh`, 8: `GELU`, 9: `GELUApprox`}
 
@@ -32,8 +32,8 @@ func (i ActFuns) Int64() int64 { return int64(i) }
 // SetInt64 sets the ActFuns value from an int64.
 func (i *ActFuns) SetInt64(in int64) { *i = ActFuns(in) }
 
-// Desc returns the description of the ActFuns value.
-func (i ActFuns) Desc() string { return enums.Desc(i, _ActFunsDescMap) }
+// Doc returns the description of the ActFuns value.
+func (i ActFuns) Doc() string { return enums.Doc(i, _ActFunsDocMap) }
 
 // ActFunsValues returns all possible values for the type ActFuns.
 func ActFunsValues() []ActFuns { return _ActFunsValues }
@@ -54,7 +54,7 @@ const LayerTypesN LayerTypes = 3
 
 var _LayerTypesValueMap = map[string]LayerTypes{`Input`: 0, `Hidden`: 1, `Target`: 2}
 
-var _LayerTypesDescMap = map[LayerTypes]string{0: `Input is a layer that receives direct external input in its Ext inputs. It does not have any weight parameters: its Act values are the applied external input patterns.`, 1: `Hidden is an internal layer that computes a nonlinear transformation of the weighted inputs from its sending layers.`, 2: `Target is a layer that receives direct external target inputs used for computing error and driving learning.`}
+var _LayerTypesDocMap = map[LayerTypes]string{0: `Input is a layer that receives direct external input in its Ext inputs. It does not have any weight parameters: its Act values are the applied external input patterns.`, 1: `Hidden is an internal layer that computes a nonlinear transformation of the weighted inputs from its sending layers.`, 2: `Target is a layer that receives direct external target inputs used for computing error and driving learning.`}
 
 var _LayerTypesMap = map[LayerTypes]string{0: `Input`, 1: `Hidden`, 2: `Target`}
 
@@ -73,8 +73,8 @@ func (i LayerTypes) Int64() int64 { return int64(i) }
 // SetInt64 sets the LayerTypes value from an int64.
 func (i *LayerTypes) SetInt64(in int64) { *i = LayerTypes(in) }
 
-// Desc returns the description of the LayerTypes value.
-func (i LayerTypes) Desc() string { return enums.Desc(i, _LayerTypesDescMap) }
+// Doc returns the description of the LayerTypes value.
+func (i LayerTypes) Doc() string { return enums.Doc(i, _LayerTypesDocMap) }
 
 // LayerTypesValues returns all possible values for the type LayerTypes.
 func LayerTypesValues() []LayerTypes { return _LayerTypesValues }
@@ -97,7 +97,7 @@ const ViewTimesN ViewTimes = 2
 
 var _ViewTimesValueMap = map[string]ViewTimes{`Cycle`: 0, `Trial`: 1}
 
-var _ViewTimesDescMap = map[ViewTimes]string{0: `Cycle is an update of the network state at the cycle level, which for feedforward models is typically the same as Trial (one pass per trial).`, 1: `Trial is an update at the trial level, the standard timescale for feedforward backprop models.`}
+var _ViewTimesDocMap = map[ViewTimes]string{0: `Cycle is an update of the network state at the cycle level, which for feedforward models is typically the same as Trial (one pass per trial).`, 1: `Trial is an update at the trial level, the standard timescale for feedforward backprop models.`}
 
 var _ViewTimesMap = map[ViewTimes]string{0: `Cycle`, 1: `Trial`}
 
@@ -116,8 +116,8 @@ func (i ViewTimes) Int64() int64 { return int64(i) }
 // SetInt64 sets the ViewTimes value from an int64.
 func (i *ViewTimes) SetInt64(in int64) { *i = ViewTimes(in) }
 
-// Desc returns the description of the ViewTimes value.
-func (i ViewTimes) Desc() string { return enums.Desc(i, _ViewTimesDescMap) }
+// Doc returns the description of the ViewTimes value.
+func (i ViewTimes) Doc() string { return enums.Doc(i, _ViewTimesDocMap) }
 
 // ViewTimesValues returns all possible values for the type ViewTimes.
 func ViewTimesValues() []ViewTimes { return _ViewTimesValues }
@@ -140,7 +140,7 @@ const DWtTypesN DWtTypes = 2
 
 var _DWtTypesValueMap = map[string]DWtTypes{`DWtNone`: 0, `DWtReadRaw`: 1}
 
-var _DWtTypesDescMap = map[DWtTypes]string{0: `DWtNone does not read back any DWt values -- only the overall loss value is returned: the most efficient option.`, 1: `DWtReadRaw reads back the raw gradients (pre-optimizer) computed for each learning pathway, into the [Path] [Path.KernelDWt] and [Path.BiasDWt] buffers, along with the updated weight values.`}
+var _DWtTypesDocMap = map[DWtTypes]string{0: `DWtNone does not read back any DWt values -- only the overall loss value is returned: the most efficient option.`, 1: `DWtReadRaw reads back the raw gradients (pre-optimizer) computed for each learning pathway, into the [Path] [Path.KernelDWt] and [Path.BiasDWt] buffers, along with the updated weight values.`}
 
 var _DWtTypesMap = map[DWtTypes]string{0: `DWtNone`, 1: `DWtReadRaw`}
 
@@ -159,8 +159,8 @@ func (i DWtTypes) Int64() int64 { return int64(i) }
 // SetInt64 sets the DWtTypes value from an int64.
 func (i *DWtTypes) SetInt64(in int64) { *i = DWtTypes(in) }
 
-// Desc returns the description of the DWtTypes value.
-func (i DWtTypes) Desc() string { return enums.Desc(i, _DWtTypesDescMap) }
+// Doc returns the description of the DWtTypes value.
+func (i DWtTypes) Doc() string { return enums.Doc(i, _DWtTypesDocMap) }
 
 // DWtTypesValues returns all possible values for the type DWtTypes.
 func DWtTypesValues() []DWtTypes { return _DWtTypesValues }
@@ -181,7 +181,7 @@ const LossFunsN LossFuns = 3
 
 var _LossFunsValueMap = map[string]LossFuns{`SSE`: 0, `MSE`: 1, `BCE`: 2}
 
-var _LossFunsDescMap = map[LossFuns]string{0: `SSE is the sum of squared errors: 0.5 * sum over units of (Act - Targ)^2, summed over target layers, and divided by NData so the gradients are independent of the number of parallel data items. This is the standard emergent / leabra error function for backprop models, and it gives dLoss/dAct = (Act - Targ) / NData.`, 1: `MSE is the mean squared error: mean of (Act - Targ)^2 over all units and data items, summed over target layers.`, 2: `BCE is the binary cross-entropy loss, summed over target layers: -Targ * log(Act) - (1 - Targ) * log(1 - Act), averaged over all units and data items. Requires a bounded 0-1 activation such as [Sigmoid] on the target layers for the loss to be well-defined.`}
+var _LossFunsDocMap = map[LossFuns]string{0: `SSE is the sum of squared errors: 0.5 * sum over units of (Act - Targ)^2, summed over target layers, and divided by NData so the gradients are independent of the number of parallel data items. This is the standard emergent / leabra error function for backprop models, and it gives dLoss/dAct = (Act - Targ) / NData.`, 1: `MSE is the mean squared error: mean of (Act - Targ)^2 over all units and data items, summed over target layers.`, 2: `BCE is the binary cross-entropy loss, summed over target layers: -Targ * log(Act) - (1 - Targ) * log(1 - Act), averaged over all units and data items. Requires a bounded 0-1 activation such as [Sigmoid] on the target layers for the loss to be well-defined.`}
 
 var _LossFunsMap = map[LossFuns]string{0: `SSE`, 1: `MSE`, 2: `BCE`}
 
@@ -200,8 +200,8 @@ func (i LossFuns) Int64() int64 { return int64(i) }
 // SetInt64 sets the LossFuns value from an int64.
 func (i *LossFuns) SetInt64(in int64) { *i = LossFuns(in) }
 
-// Desc returns the description of the LossFuns value.
-func (i LossFuns) Desc() string { return enums.Desc(i, _LossFunsDescMap) }
+// Doc returns the description of the LossFuns value.
+func (i LossFuns) Doc() string { return enums.Doc(i, _LossFunsDocMap) }
 
 // LossFunsValues returns all possible values for the type LossFuns.
 func LossFunsValues() []LossFuns { return _LossFunsValues }
@@ -222,7 +222,7 @@ const OptimizersN Optimizers = 5
 
 var _OptimizersValueMap = map[string]Optimizers{`SGD`: 0, `Adam`: 1, `AdamW`: 2, `Adamax`: 3, `RMSProp`: 4}
 
-var _OptimizersDescMap = map[Optimizers]string{0: `SGD is plain stochastic gradient descent: Wt -= LRate * DWt. See [NetworkParams.SGDDecay] for optional learning rate decay.`, 1: `Adam is the Adam optimizer (Kingma &amp; Ba 2014), with adaptive per-weight learning rates based on first and second moment estimates of the gradients: [NetworkParams.Beta1], Beta2, Epsilon.`, 2: `AdamW is Adam with decoupled weight decay (AdamW), using [NetworkParams.WeightDecay].`, 3: `Adamax is Adam with an L-infinity (max) norm for the second moment estimate, which can be better for gradients with spikes.`, 4: `RMSProp divides the learning rate by a running average of the recent gradient magnitudes (Adam without the first moment).`}
+var _OptimizersDocMap = map[Optimizers]string{0: `SGD is plain stochastic gradient descent: Wt -= LRate * DWt. See [NetworkParams.SGDDecay] for optional learning rate decay.`, 1: `Adam is the Adam optimizer (Kingma &amp; Ba 2014), with adaptive per-weight learning rates based on first and second moment estimates of the gradients: [NetworkParams.Beta1], Beta2, Epsilon.`, 2: `AdamW is Adam with decoupled weight decay (AdamW), using [NetworkParams.WeightDecay].`, 3: `Adamax is Adam with an L-infinity (max) norm for the second moment estimate, which can be better for gradients with spikes.`, 4: `RMSProp divides the learning rate by a running average of the recent gradient magnitudes (Adam without the first moment).`}
 
 var _OptimizersMap = map[Optimizers]string{0: `SGD`, 1: `Adam`, 2: `AdamW`, 3: `Adamax`, 4: `RMSProp`}
 
@@ -241,8 +241,8 @@ func (i Optimizers) Int64() int64 { return int64(i) }
 // SetInt64 sets the Optimizers value from an int64.
 func (i *Optimizers) SetInt64(in int64) { *i = Optimizers(in) }
 
-// Desc returns the description of the Optimizers value.
-func (i Optimizers) Desc() string { return enums.Desc(i, _OptimizersDescMap) }
+// Doc returns the description of the Optimizers value.
+func (i Optimizers) Doc() string { return enums.Doc(i, _OptimizersDocMap) }
 
 // OptimizersValues returns all possible values for the type Optimizers.
 func OptimizersValues() []Optimizers { return _OptimizersValues }
@@ -265,7 +265,7 @@ const PathTypesN PathTypes = 3
 
 var _PathTypesValueMap = map[string]PathTypes{`Forward`: 0, `Back`: 1, `Lateral`: 2}
 
-var _PathTypesDescMap = map[PathTypes]string{0: `Forward is a standard forward pathway from a sending layer to a receiving layer, implemented as a dense (linear) transformation. It uses the sending layer&#39;s activity on the current cycle, so the sending layer must come before the receiving layer.`, 1: `Back is a top-down back-going projection pathway, for recurrent networks (see [NetworkParams.NCycles]). It uses the sending layer&#39;s activity from the previous cycle (zero on the first cycle).`, 2: `Lateral is a pathway within a layer (or between layers at the same level), for recurrent networks (see [NetworkParams.NCycles]). It uses the sending layer&#39;s activity from the previous cycle (zero on the first cycle).`}
+var _PathTypesDocMap = map[PathTypes]string{0: `Forward is a standard forward pathway from a sending layer to a receiving layer, implemented as a dense (linear) transformation. It uses the sending layer&#39;s activity on the current cycle, so the sending layer must come before the receiving layer.`, 1: `Back is a top-down back-going projection pathway, for recurrent networks (see [NetworkParams.NCycles]). It uses the sending layer&#39;s activity from the previous cycle (zero on the first cycle).`, 2: `Lateral is a pathway within a layer (or between layers at the same level), for recurrent networks (see [NetworkParams.NCycles]). It uses the sending layer&#39;s activity from the previous cycle (zero on the first cycle).`}
 
 var _PathTypesMap = map[PathTypes]string{0: `Forward`, 1: `Back`, 2: `Lateral`}
 
@@ -284,8 +284,8 @@ func (i PathTypes) Int64() int64 { return int64(i) }
 // SetInt64 sets the PathTypes value from an int64.
 func (i *PathTypes) SetInt64(in int64) { *i = PathTypes(in) }
 
-// Desc returns the description of the PathTypes value.
-func (i PathTypes) Desc() string { return enums.Desc(i, _PathTypesDescMap) }
+// Doc returns the description of the PathTypes value.
+func (i PathTypes) Doc() string { return enums.Doc(i, _PathTypesDocMap) }
 
 // PathTypesValues returns all possible values for the type PathTypes.
 func PathTypesValues() []PathTypes { return _PathTypesValues }
@@ -308,7 +308,7 @@ const WtInitsN WtInits = 6
 
 var _WtInitsValueMap = map[string]WtInits{`He`: 0, `Glorot`: 1, `Normal`: 2, `TruncNormal`: 3, `Uniform`: 4, `Zero`: 5}
 
-var _WtInitsDescMap = map[WtInits]string{0: `He uses He (2015) initialization: a normal distribution with standard deviation sqrt(1 / fanIn) -- designed for ReLU activations.`, 1: `Glorot uses Glorot (Xavier) initialization: a normal distribution with standard deviation sqrt(1 / (fanIn + fanOut)) -- designed for sigmoid / tanh activations.`, 2: `Normal uses a normal (Gaussian) distribution with mean and standard deviation from the [WtInitParams] fields.`, 3: `TruncNormal uses a truncated normal distribution, with values clipped to +- 2 standard deviations.`, 4: `Uniform uses a uniform distribution between -limit and +limit, where limit = sqrt(3 / (fanIn + fanOut)) * scale.`, 5: `Zero initializes all weights to zero -- biases only typically, so that the network starts in an identity-like state.`}
+var _WtInitsDocMap = map[WtInits]string{0: `He uses He (2015) initialization: a normal distribution with standard deviation sqrt(1 / fanIn) -- designed for ReLU activations.`, 1: `Glorot uses Glorot (Xavier) initialization: a normal distribution with standard deviation sqrt(1 / (fanIn + fanOut)) -- designed for sigmoid / tanh activations.`, 2: `Normal uses a normal (Gaussian) distribution with mean and standard deviation from the [WtInitParams] fields.`, 3: `TruncNormal uses a truncated normal distribution, with values clipped to +- 2 standard deviations.`, 4: `Uniform uses a uniform distribution between -limit and +limit, where limit = sqrt(3 / (fanIn + fanOut)) * scale.`, 5: `Zero initializes all weights to zero -- biases only typically, so that the network starts in an identity-like state.`}
 
 var _WtInitsMap = map[WtInits]string{0: `He`, 1: `Glorot`, 2: `Normal`, 3: `TruncNormal`, 4: `Uniform`, 5: `Zero`}
 
@@ -327,8 +327,8 @@ func (i WtInits) Int64() int64 { return int64(i) }
 // SetInt64 sets the WtInits value from an int64.
 func (i *WtInits) SetInt64(in int64) { *i = WtInits(in) }
 
-// Desc returns the description of the WtInits value.
-func (i WtInits) Desc() string { return enums.Desc(i, _WtInitsDescMap) }
+// Doc returns the description of the WtInits value.
+func (i WtInits) Doc() string { return enums.Doc(i, _WtInitsDocMap) }
 
 // WtInitsValues returns all possible values for the type WtInits.
 func WtInitsValues() []WtInits { return _WtInitsValues }
