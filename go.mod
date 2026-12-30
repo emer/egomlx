@@ -3,10 +3,10 @@ module github.com/emer/egomlx
 go 1.27.0
 
 require (
-	cogentcore.org/core v0.5.61
-	cogentcore.org/lab v0.2.30
-	github.com/cogentcore/mvm v0.0.0-20261128220831-b69c3e55c816
-	github.com/emer/emergent/v2 v2.0.9
+	cogentcore.org/core v0.5.74
+	cogentcore.org/lab v0.2.38
+	github.com/cogentcore/mvm v0.6.1
+	github.com/emer/emergent/v2 v2.0.12
 	github.com/gomlx/compute v0.1.28
 	github.com/gomlx/gomlx v0.28.34
 )
@@ -14,7 +14,7 @@ require (
 require (
 	github.com/Bios-Marcel/wastebasket/v2 v2.0.3 // indirect
 	github.com/BurntSushi/toml v1.6.0 // indirect
-	github.com/alecthomas/chroma/v3 v3.1.0 // indirect
+	github.com/alecthomas/chroma/v3 v3.1.1 // indirect
 	github.com/andybalholm/cascadia v1.3.3 // indirect
 	github.com/anthonynsimon/bild v0.14.0 // indirect
 	github.com/asticode/go-astiav v0.43.0 // indirect
@@ -29,8 +29,8 @@ require (
 	github.com/chewxy/math32 v1.11.2 // indirect
 	github.com/clipperhouse/displaywidth v0.11.0 // indirect
 	github.com/clipperhouse/uax29/v2 v2.7.0 // indirect
-	github.com/cogentcore/glfw4/v3.4/glfw v0.1.0-pre.2.0.20261121165724-248ae4b326b2 // indirect
-	github.com/cogentcore/typesetting v0.0.0-20261022123550-2cd93a91580e // indirect
+	github.com/cogentcore/glfw4/v3.4/glfw v0.1.0-pre.2.0.20261222183121-881fff7c87a7 // indirect
+	github.com/cogentcore/typesetting v0.0.0-20261221124845-e2dff77898c1 // indirect
 	github.com/creack/pty v1.1.24 // indirect
 	github.com/dlclark/regexp2/v2 v2.10.1 // indirect
 	github.com/faiface/beep v1.1.0 // indirect

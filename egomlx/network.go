@@ -7,7 +7,7 @@ package egomlx
 import (
 	"time"
 
-	"cogentcore.org/core/base/timer"
+	"cogentcore.org/core/base/profile"
 	"fmt"
 	"slices"
 	"strings"
@@ -186,13 +186,13 @@ type Network struct {
 	// [Network.UpdateParams]), separately from the computation.
 	// Graphs for new NData shapes are compiled on their first call,
 	// which is included in the Forward or Backward timer.
-	CompileTimer timer.Time `display:"-"`
+	CompileTimer profile.Time `display:"-"`
 
 	// ForwardTimer times the computation of the [Network.Forward] passes.
-	ForwardTimer timer.Time `display:"-"`
+	ForwardTimer profile.Time `display:"-"`
 
 	// BackwardTimer times the computation of the [Network.Backward] passes.
-	BackwardTimer timer.Time `display:"-"`
+	BackwardTimer profile.Time `display:"-"`
 }
 
 // gradPath records which pathway variable a DWt gradient
@@ -1199,7 +1199,7 @@ func (nt *Network) GlobalStep() int64 {
 // [Network.ForwardTimer], and [Network.BackwardTimer] totals and counts,
 // and the compute backend.
 func (nt *Network) TimerReport() string {
-	rep := func(nm string, t *timer.Time) string {
+	rep := func(nm string, t *profile.Time) string {
 		return fmt.Sprintf("%s: %v total, %d calls, %v avg\n", nm, t.Total.Round(time.Millisecond), t.N, t.Avg().Round(time.Microsecond))
 	}
 	backend := ""
